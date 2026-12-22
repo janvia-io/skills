@@ -26,3 +26,7 @@ Read https://janvia.io/skill.md and use it to add image generation to this proje
 2. Put it in your project's environment as `JANVIA_API_KEY`. Don't paste it into the chat.
 
 Full guide: [janvia.io/docs/agents](https://janvia.io/docs/agents)
+
+## License
+
+[MIT](LICENSE)

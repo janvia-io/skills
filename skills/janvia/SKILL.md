@@ -5,7 +5,7 @@ description: Add AI image and video generation to a project through the Janvia A
 
 # Janvia
 
-One HTTP API runs every image and video model. Submit a task, get its ID at once, collect the files when it finishes. There is no SDK to install: use plain HTTPS from the server.
+One HTTP API runs image, video and audio models. Submit a task, get its ID at once, collect the files when it finishes. There is no SDK to install: use plain HTTPS from the server.
 
 Janvia is not OpenAI-compatible. `/v1/images/generations` does not exist, so don't point an OpenAI SDK at it.
 
@@ -155,6 +155,8 @@ const task = await submitTask(job.id, {
 });
 ```
 
+- For Grok Imagine Video 1.5 timed frames use `mode: "keyframes"`, 1–4 HTTPS `image_urls` and matching `keyframe_times` in increasing seconds within the clip. Use 480p or 720p.
+- For Seed Audio 1.5 send `text`, optional delivery instructions in `prompt` and a voice description in `voice`.
 - Send only fields the model's page lists. An unknown field is refused with 400 `invalid_request`.
 - **The submit itself got no answer, a 429 or a 5xx:** send the saved body again with the same `Idempotency-Key`, backing off, for up to about 10 minutes. If an earlier request got through, you receive that task and pay once.
 - **The task was created and later `failed`:** a new attempt needs a new `Idempotency-Key`. For 24 hours the old one keeps returning the failed task.

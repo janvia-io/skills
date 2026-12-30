@@ -22,7 +22,7 @@ Janvia is not OpenAI-compatible. `/v1/images/generations` does not exist, so don
 
 Before running one, tell the user the model, the settings and the price, and wait for a yes. While developing, use the cheapest settings that prove the code works. A request refused with a 4xx is free, and a task that fails is refunded in full.
 
-To cap what a request may cost, send `"route": { "max_price_usd": 0.05 }`. To cap a whole project, the user can set a spending limit on its key.
+To cap what a request may cost, send `"route": { "max_price_usd": 0.05 }`. Some GPT Image routes make 2K and 4K by enlarging a smaller image (`"upscaled": true` on their prices); when the user wants true 2K or 4K, send `"route": { "allow_upscaled": false }`. To cap a whole project, the user can set a spending limit on its key.
 
 ## The flow
 
@@ -207,7 +207,7 @@ A real HTTP status with `{ "error": { "code", "message" } }`. No task exists and
 | `code`                                                                                             | What the code should do                                                                                 |
 | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
 | `content_policy_violation`                                                                         | Ask the end user to change the prompt or image; `category` says why. Don't retry as is.                 |
-| `invalid_request`, `unsupported_parameters`, `model_not_found`                                     | A bug or a bad option. Check the model's page.                                                          |
+| `invalid_request`, `unsupported_parameters`, `model_not_found`, `native_size_unavailable`          | A bug or a bad option. Check the model's page.                                                          |
 | `idempotency_conflict`                                                                             | The same key was sent with a different body. Resend the saved body, or use a new key for a new request. |
 | `insufficient_balance`, `key_quota_exceeded`, `unauthorized`, `forbidden`, `account_blocked`       | Alert the project's owner. Show end users a general "try again later", not the message.                 |
 | `rate_limited`, `too_many_tasks`, `moderation_unavailable`, `moderation_pending`, `internal_error` | Send the same body again later with the same key.                                                       |

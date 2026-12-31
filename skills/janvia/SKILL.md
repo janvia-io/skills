@@ -155,6 +155,8 @@ const task = await submitTask(job.id, {
 });
 ```
 
+- For Gemini Omni 1.2 Flash V2V, supply one 3–10 second HTTPS MP4 in `video_urls` and an editing prompt. Omit duration and aspect ratio. A `source_seconds_limit` price reserves that many seconds, then bills source length only.
+- For Seedream 5.5 layer separation, supply one image in `image_urls`, choose 1K or 2K and set `layer_max_images` to 2–100 including the base. Leave `count` at one. The quote reserves the limit and settles on returned files. The `reference_image_usd` fee applies once per reference per generation, once total for splitting one image.
 - For Grok Imagine Video 1.5 timed frames use `mode: "keyframes"`, 1–4 HTTPS `image_urls` and matching `keyframe_times` in increasing seconds within the clip. Use 480p or 720p.
 - For Seed Audio 1.5 send `text`, optional delivery instructions in `prompt` and a voice description in `voice`.
 - Send only fields the model's page lists. An unknown field is refused with 400 `invalid_request`.
